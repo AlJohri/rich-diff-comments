@@ -26,9 +26,9 @@ test('GitHub changelog and announcement state are bundled before the content scr
   assert.ok(scripts.indexOf('src/lib/changelog.js') < scripts.indexOf('content.js'));
   assert.ok(scripts.indexOf('changelogData.js') < scripts.indexOf('content.js'));
   assert.ok(scripts.indexOf('releaseNotes.js') < scripts.indexOf('content.js'));
-  assert.match(syncScript, /\[System\.IO\.File\]::ReadAllText\(\$changelogPath, \[System\.Text\.Encoding\]::UTF8\)/);
-  assert.match(syncScript, /ConvertTo-Json -InputObject \$changelog -Compress/);
-  assert.match(syncScript, /WriteAllText\(\(Join-Path \$targetDir 'changelogData\.js'\), \$script, \$utf8NoBom\)/);
+  // content.js reads window.GRDC_CHANGELOG; in Firefox, globalThis is the
+  // content-script sandbox, not window.
+  assert.match(syncScript, /window\.GRDC_CHANGELOG = \$\{JSON\.stringify\(changelog\)\}/);
   assert.match(packageScript, /foreach \(\$releaseFile in @\("releaseNotes\.js", "changelogData\.js"\)\)/);
   assert.match(packageScript, /\$include \+= \$releaseFile/);
 });
@@ -147,7 +147,7 @@ test('GitHub and ADO manifests remain separately scoped', () => {
 
 test('manifests pin the Firefox (Gecko) identity and data-collection declaration', () => {
   for (const [manifest, id] of [
-    [githubManifest, 'markdown-pr-github@raedkit-fork'],
+    [githubManifest, 'markdown-pr-github@aljohri-fork'],
     [adoManifest, 'markdown-pr-ado@raedkit-fork']
   ]) {
     const gecko = manifest.browser_specific_settings.gecko;

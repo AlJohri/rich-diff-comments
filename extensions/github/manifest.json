@@ -15,7 +15,7 @@
   "host_permissions": ["https://github.com/*"],
   "browser_specific_settings": {
     "gecko": {
-      "id": "markdown-pr-github@raedkit-fork",
+      "id": "markdown-pr-github@aljohri-fork",
       "strict_min_version": "140.0",
       "data_collection_permissions": { "required": ["none"] }
     },

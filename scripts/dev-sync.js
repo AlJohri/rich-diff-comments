@@ -70,6 +70,14 @@ function sync(target, root) {
     console.log(`[dev-sync] ${target} : src/adapters/${target}.js copied -> ${path.relative(root, dstAdapter)}`);
   }
 
+  if (target === 'github') {
+    const changelogPath = path.join(root, 'CHANGELOG.md');
+    if (!fs.existsSync(changelogPath)) fail('GitHub CHANGELOG.md is missing');
+    const changelog = fs.readFileSync(changelogPath, 'utf8');
+    fs.writeFileSync(path.join(targetDir, 'changelogData.js'), `window.GRDC_CHANGELOG = ${JSON.stringify(changelog)};\n`);
+    console.log('[dev-sync] github : CHANGELOG.md bundled -> changelogData.js');
+  }
+
   // Target privacy mirror. GitHub keeps the historical PRIVACY.md source;
   // ADO has a separate policy because its hosts, stored keys, and endpoint
   // behavior differ materially. Both ship as top-level PRIVACY.md.
